@@ -1,3 +1,11 @@
+"""
+This example presents a sample usecase of the pyajazz module in a Windows environment.
+The code allows simulating keyboard media buttons presses for media playback control.
+The actions are run using a ThreadPoolExecutor which allows a non-blocking operation 
+of the device for more time consuming operations. 
+
+"""
+
 import ctypes
 import cv2
 import logging
