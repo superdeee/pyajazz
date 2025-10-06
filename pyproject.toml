@@ -1,0 +1,33 @@
+[project]
+name = "pyajazz"
+version = "0.1.0"
+authors = [
+  { name="Marcin Perdeusz", email="superdee2137@gmail.com" },
+]
+description = "Python interface for a USB Ajazz stream controllers"
+requires-python = ">=3.10"
+
+dependencies = [
+  "hidapi>=0.14.0",
+]
+
+readme = "README.md"
+classifiers=[
+    'Intended Audience :: Developers',
+    'Operating System :: OS Independent',
+    'Programming Language :: Python :: 3',
+]
+license = "MIT"
+license-files = ["LICEN[CS]E*"]
+
+
+[project.urls]
+"Homepage" = "https://github.com/superdeee/pyajazz"
+"Bug Tracker" = "https://github.com/superdeee/pyajazz/issues"
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+include-package-data = true
