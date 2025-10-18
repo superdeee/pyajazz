@@ -32,17 +32,21 @@ class Device:
             self,
             vendor_id=0x0300,
             product_id=0x3010,
+            path: Optional[bytes] = None,
             buttons: Optional[list[int]] = None,
             append_zero_byte: bool = True,
             keepalive_interval: int = 5
     ) -> None:
         """
-        Initializes a new Device instance.
+        Initializes a new Device instance. Whenever device can't be opened using VID, 
+        PID, proper USB path should be provided.
 
         :param vendor_id: USB vendor ID of the target device.
         :type vendor_id: int
         :param product_id: USB product ID of the target device.
         :type product_id: int
+        :param path: USB path of the target device
+        :type path: bytes
         :param buttons: List of IDs at which buttons will be initialized,
             if None standard AKP153 setup is done (1 to 15).
         :type buttons: Optional[list[int]]
@@ -65,6 +69,7 @@ class Device:
 
         self.device_vid = vendor_id
         self.device_pid = product_id
+        self.device_path = path
         self._device = hid.device()
 
         self._writer_thread: Optional[threading.Thread] = None
@@ -230,7 +235,11 @@ class Device:
             self._writer_queue = queue.Queue()
             self._listener_queue = queue.Queue()
 
-            self._device.open(self.device_vid, self.device_pid)
+            if self.device_path is not None:
+                self._device.open_path(self.device_path)
+            else:
+                self._device.open(self.device_vid, self.device_pid)
+
             self._device.set_nonblocking(True)
 
             self._writer_running.set()
